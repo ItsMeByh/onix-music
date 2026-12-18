@@ -548,3 +548,74 @@ footer small {
         scroll-behavior: auto !important;
     }
 }
+/* CATÁLOGO PREMIUM — ONYX MUSIC */
+
+.catalogo-onyx {
+  margin-top: 80px;
+  padding-top: 45px;
+  border-top: 1px solid var(--border);
+}
+
+.catalogo-onyx h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 12px;
+}
+
+.catalogo-onyx > p {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.catalogo-onyx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.catalogo-onyx-card {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 22px;
+  background: #19191b;
+  border: 1px solid #363638;
+  border-radius: 14px;
+  color: #f5f0eb;
+  text-decoration: none;
+  transition: transform .25s, border-color .25s;
+}
+
+.catalogo-onyx-card:hover {
+  transform: translateY(-5px);
+  border-color: #aaa3a0;
+}
+
+.catalogo-onyx-card img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.catalogo-onyx-card h3 {
+  margin: 20px 20px 8px;
+  font-size: 22px;
+}
+
+.catalogo-onyx-card span {
+  display: block;
+  margin: 0 20px;
+  color: #b9b5b2;
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .catalogo-onyx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .catalogo-onyx-grid {
+    grid-template-columns: 1fr;
+  }
+}
