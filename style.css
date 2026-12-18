@@ -548,27 +548,3 @@ footer small {
         scroll-behavior: auto !important;
     }
 }
-<section class="catalogo-onyx" aria-labelledby="titulo-catalogo">
-  <h2 id="titulo-catalogo">Explore nossos instrumentos</h2>
-  <p>Encontre a categoria ideal para sua jornada musical.</p>
-
-  <div class="catalogo-onyx-grid">
-    <a href="index.html#categorias" class="catalogo-onyx-card">
-      <img src="assets/violao.webp" alt="Violões" loading="lazy">
-      <h3>Violões</h3>
-      <span>Explorar categoria</span>
-    </a>
-
-    <a href="index.html#categorias" class="catalogo-onyx-card">
-      <img src="assets/guitarra.webp" alt="Guitarras" loading="lazy">
-      <h3>Guitarras</h3>
-      <span>Explorar categoria</span>
-    </a>
-
-    <a href="index.html#categorias" class="catalogo-onyx-card">
-      <img src="assets/teclado.webp" alt="Teclados" loading="lazy">
-      <h3>Teclados</h3>
-      <span>Explorar categoria</span>
-    </a>
-  </div>
-</section>
