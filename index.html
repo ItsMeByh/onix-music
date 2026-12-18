@@ -1,1 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+    <title>Onyx Music | Instrumentos Musicais</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
 
+    <header class="header">
+        <a href="index.html" class="logo">
+            ONYX<span>MUSIC</span>
+        </a>
+
+        <nav id="navigation">
+            <a href="index.html" class="active">Início</a>
+            <a href="produtos.html">Instrumentos</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="cart-button" aria-label="Abrir carrinho">
+                Carrinho <span id="cart-count">0</span>
+            </button>
+
+            <button id="menu-button" aria-label="Abrir menu">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">ONYX MUSIC</p>
+
+                <h1>Encontre o som que
+                    <span>define você.</span>
+                </h1>
+
+                <p>
+                    Instrumentos, acessórios e equipamentos
+                    para transformar sua experiência musical.
+                </p>
+
+                <a href="produtos.html" class="primary-button">
+                    Explorar instrumentos
+                </a>
+            </div>
+        </section>
+
+        <section class="categories">
+            <h2>Explore por categoria</h2>
+
+            <div class="category-grid">
+                <a href="produtos.html?categoria=cordas">
+                    Cordas
+                </a>
+
+                <a href="produtos.html?categoria=audio">
+                    Áudio profissional
+                </a>
+
+                <a href="produtos.html?categoria=teclas">
+                    Teclas
+                </a>
+
+                <a href="produtos.html?categoria=acessorios">
+                    Acessórios
+                </a>
+            </div>
+        </section>
+
+        <section class="products">
+            <h2>Instrumentos em destaque</h2>
+
+            <div id="product-grid"></div>
+
+            <a href="produtos.html" class="secondary-button">
+                Ver todos os instrumentos
+            </a>
+        </section>
+
+        <section class="about-preview">
+            <h2>A música merece qualidade.</h2>
+
+            <p>
+                Encontre instrumentos que acompanham
+                cada etapa da sua jornada musical.
+            </p>
+
+            <a href="sobre.html" class="secondary-button">
+                Conheça a Onyx Music
+            </a>
+        </section>
+
+    </main>
+
+    <aside id="cart-panel" hidden>
+        <button id="close-cart" aria-label="Fechar carrinho">
+            Fechar
+        </button>
+
+        <h2>Meu carrinho</h2>
+
+        <div id="cart-items"></div>
+
+        <p>Total: <strong id="cart-total">R$ 0,00</strong></p>
+    </aside>
+
+    <footer>
+        <h2>ONYX MUSIC</h2>
+        <p>Som, qualidade e personalidade.</p>
+        <p>© 2026 Onyx Music.</p>
+        <small>Projeto demonstrativo.</small>
+    </footer>
+
+</body>
+</html>
