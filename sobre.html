@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Sobre Nós | Onyx Music</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">
+      ONYX<span>MUSIC</span>
+    </a>
+
+    <nav id="navigation">
+      <a href="index.html">Início</a>
+      <a href="produtos.html">Instrumentos</a>
+      <a href="sobre.html" class="active" aria-current="page">Sobre nós</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="cart-button" type="button" aria-label="Abrir carrinho">
+        Carrinho <span id="cart-count">0</span>
+      </button>
+
+      <button id="menu-button" type="button"
+              aria-label="Abrir menu"
+              aria-expanded="false">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main class="sobre-onyx">
+    <section class="sobre-onyx-hero">
+      <p class="sobre-onyx-eyebrow">ONYX MUSIC · NOSSA ESSÊNCIA</p>
+
+      <h1>Mais do que instrumentos.<br>
+        Uma conexão com a música.
+      </h1>
+
+      <p class="sobre-onyx-intro">
+        Acreditamos que cada músico tem uma identidade
+        e que o instrumento certo faz parte dessa jornada.
+      </p>
+
+      <a class="sobre-onyx-btn" href="produtos.html">
+        Explorar instrumentos
+      </a>
+    </section>
+
+    <section class="sobre-onyx-conteudo">
+      <div>
+        <p class="sobre-onyx-eyebrow">O QUE NOS MOVE</p>
+        <h2>O som começa com uma escolha.</h2>
+      </div>
+
+      <div>
+        <p>
+          A Onyx Music apresenta um universo de instrumentos,
+          equipamentos e acessórios para quem vive a música.
+        </p>
+
+        <p>
+          Nossa proposta é criar uma experiência de descoberta
+          simples, moderna e inspiradora, ajudando cada pessoa
+          a explorar novas possibilidades musicais.
+        </p>
+      </div>
+    </section>
+
+    <section class="sobre-onyx-destaques">
+      <article class="sobre-onyx-card">
+        <span>01</span>
+        <h3>Paixão pela música</h3>
+        <p>
+          A música é expressão, criatividade e conexão.
+          É isso que inspira nossa identidade.
+        </p>
+      </article>
+
+      <article class="sobre-onyx-card">
+        <span>02</span>
+        <h3>Identidade própria</h3>
+        <p>
+          Cada músico tem seu estilo. Acreditamos na
+          liberdade de encontrar o próprio som.
+        </p>
+      </article>
+
+      <article class="sobre-onyx-card">
+        <span>03</span>
+        <h3>Novas possibilidades</h3>
+        <p>
+          Do primeiro acorde aos novos desafios,
+          toda jornada musical merece atenção.
+        </p>
+      </article>
+    </section>
+
+    <section class="sobre-onyx-final">
+      <p class="sobre-onyx-eyebrow">ENCONTRE SUA IDENTIDADE</p>
+      <h2>Seu próximo som começa aqui.</h2>
+      <a class="sobre-onyx-btn" href="produtos.html">
+        Conhecer instrumentos
+      </a>
+    </section>
+  </main>
+
+  <footer class="sobre-onyx-footer">
+    <p>© Onyx Music</p>
+  </footer>
+
+  <script>
+    const botaoMenu = document.querySelector("#menu-button");
+    const navegacao = document.querySelector("#navigation");
+
+    botaoMenu.addEventListener("click", () => {
+      const aberto = navegacao.classList.toggle("open");
+      botaoMenu.setAttribute("aria-expanded", String(aberto));
+    });
+  </script>
+</body>
+</html>
