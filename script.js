@@ -303,7 +303,32 @@ function updateCart() {
     if (cartTotal) {
         cartTotal.textContent = formatPrice(total);
     }
+const painelCarrinho = document.getElementById("cart-panel");
 
+if (painelCarrinho && !document.getElementById("demo-checkout")) {
+  const botao = document.createElement("button");
+
+  botao.id = "demo-checkout";
+  botao.type = "button";
+  botao.className = "secondary-button";
+  botao.textContent = "Simular finalização";
+  botao.style.marginTop = "24px";
+
+  botao.addEventListener("click", () => {
+    alert(
+      "Esta é uma demonstração da Onyx Music. " +
+      "Nenhuma compra ou cobrança será realizada."
+    );
+  });
+
+  painelCarrinho.appendChild(botao);
+}
+
+const botaoDemo = document.getElementById("demo-checkout");
+
+if (botaoDemo) {
+  botaoDemo.disabled = quantity === 0;
+}
     try {
         localStorage.setItem(
             "onyx-cart",
