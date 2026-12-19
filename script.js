@@ -81,9 +81,25 @@ function renderProducts() {
     const isHome = 
         !window.location.pathname.endsWith("produtos.html");
 
-    const list = category
-        ? products.filter(p => p.category === category)
-        : isHome ? products.slice(0, 4) : products;
+   const busca = document.getElementById("busca-produtos");
+
+const termo = busca
+  ? busca.value.trim().toLocaleLowerCase("pt-BR")
+  : "";
+
+const produtosFiltrados = products.filter(p => {
+  const correspondeCategoria =
+    !category || p.category === category;
+
+  const correspondeBusca =
+    p.name.toLocaleLowerCase("pt-BR").includes(termo);
+
+  return correspondeCategoria && correspondeBusca;
+});
+
+const list = isHome && !category && !termo
+  ? produtosFiltrados.slice(0, 4)
+  : produtosFiltrados;
 
     grid.innerHTML = "";
 
