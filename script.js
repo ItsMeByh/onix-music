@@ -87,8 +87,14 @@ function renderProducts() {
 
    const busca = document.getElementById("busca-produtos");
 
+const normalizarBusca = texto =>
+  String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR");
+
 const termo = busca
-  ? busca.value.trim().toLocaleLowerCase("pt-BR")
+  ? normalizarBusca(busca.value.trim())
   : "";
 
 const produtosFiltrados = products.filter(p => {
