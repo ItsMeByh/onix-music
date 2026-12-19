@@ -440,6 +440,28 @@
           'input[name="pagamento"]:checked'
         ).value;
 
+        const pedido = {
+  numero: "ONYX-" + Date.now(),
+  nome: nome,
+  produtos: cart.map(item => ({
+    ...item
+  })),
+  total: total,
+  pagamento: pagamento,
+  status: "Simulado",
+  data: new Date().toLocaleString("pt-BR")
+};
+
+const pedidos = JSON.parse(
+  localStorage.getItem("onyx-pedidos") || "[]"
+);
+
+pedidos.push(pedido);
+
+localStorage.setItem(
+  "onyx-pedidos",
+  JSON.stringify(pedidos)
+);
         document.getElementById("mensagem-resultado")
           .textContent =
           nome + ", sua simulação de pedido de " +
