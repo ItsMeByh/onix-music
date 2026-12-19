@@ -102,7 +102,7 @@ const produtosFiltrados = products.filter(p => {
     !category || p.category === category;
 
   const correspondeBusca =
-    p.name.toLocaleLowerCase("pt-BR").includes(termo);
+  normalizarBusca(p.name).includes(termo);
 
   return correspondeCategoria && correspondeBusca;
 });
