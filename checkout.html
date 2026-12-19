@@ -443,7 +443,7 @@
         const pedido = {
   numero: "ONYX-" + Date.now(),
   nome: nome,
-  produtos: cart.map(item => ({
+  produtos: carrinho.map(item => ({
     ...item
   })),
   total: total,
