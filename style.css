@@ -527,9 +527,21 @@ footer small {
         height: 170px;
     }
 
-    .product-info {
-        padding: 13px;
-    }
+ .product-info {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-info .product-price {
+  margin-top: auto;
+}
+
+.product-info .add-button {
+  margin-top: 12px;
+}
+    
 .product-info h3 {
   font-size: 16px;
   line-height: 1.3;
