@@ -775,3 +775,108 @@ object-fit: contain;
     transition: none;
   }
 }
+/* CONTATO — ONYX MUSIC */
+
+.contato-onyx {
+  color: #f5f0eb;
+}
+
+.contato-onyx-hero {
+  padding: 100px 8% 70px;
+  background: linear-gradient(120deg, #111113, #252527);
+}
+
+.contato-onyx-label {
+  color: #bdb5ae;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.contato-onyx-hero h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.contato-onyx-hero > p:last-child {
+  max-width: 650px;
+  color: #c7c1bc;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.contato-onyx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 65px 8%;
+}
+
+.contato-onyx-card {
+  padding: 35px 28px;
+  background: #1c1c1e;
+  border: 1px solid #373739;
+  border-radius: 14px;
+}
+
+.contato-onyx-icon {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.contato-onyx-card h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.contato-onyx-card p {
+  color: #aaa5a1;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.contato-onyx-pendente {
+  display: inline-block;
+  font-size: 13px;
+  color: #d4c2b3;
+}
+
+.contato-onyx-aviso {
+  padding: 75px 8%;
+  background: #202022;
+  border-top: 1px solid #363638;
+}
+
+.contato-onyx-aviso h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 18px;
+}
+
+.contato-onyx-aviso p {
+  color: #bdb8b4;
+  line-height: 1.8;
+}
+
+.contato-onyx-footer {
+  padding: 30px 8%;
+  color: #bdb8b4;
+  border-top: 1px solid #363638;
+}
+
+@media (max-width: 800px) {
+  .contato-onyx-hero {
+    padding: 75px 6% 55px;
+  }
+
+  .contato-onyx-grid {
+    grid-template-columns: 1fr;
+    padding: 45px 6%;
+  }
+
+  .contato-onyx-aviso {
+    padding: 65px 6%;
+  }
+}
