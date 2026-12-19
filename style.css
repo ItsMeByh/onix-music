@@ -504,10 +504,13 @@ footer small {
         letter-spacing: -2px;
     }
 
-    .categories,
-    .products {
-        padding: 55px 5%;
-    }
+   .categories {
+  padding: 55px 5% 25px;
+}
+
+.products {
+  padding: 25px 5% 55px;
+}
 
     .category-grid,
     #product-grid {
