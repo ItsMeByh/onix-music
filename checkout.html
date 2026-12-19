@@ -1,1 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Finalizar compra | Onyx Music</title>
 
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #0b0b0c;
+      color: #f4f1ed;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    header {
+      padding: 24px 6%;
+      border-bottom: 1px solid #303033;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-decoration: none;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 7px;
+    }
+
+    .voltar {
+      color: #c0bbbb;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 65px 6%;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #bfb5ae;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 55px);
+      margin: 12px 0;
+      line-height: 1.15;
+    }
+
+    .subtitulo {
+      color: #aaa5a2;
+      margin-bottom: 40px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .box {
+      background: #1b1b1e;
+      border: 1px solid #39393c;
+      border-radius: 14px;
+      padding: 30px;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin: 0 0 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 22px;
+      background: #111113;
+      border: 1px solid #454548;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: 2px solid #d9ccc0;
+      outline-offset: 2px;
+    }
+
+    .metodos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 15px 0 25px;
+    }
+
+    .metodo {
+      padding: 17px 12px;
+      background: #111113;
+      border: 1px solid #48484b;
+      border-radius: 9px;
+      cursor: pointer;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .metodo:has(input:checked) {
+      border-color: #e6d6c9;
+      background: #29272a;
+    }
+
+    .botao {
+      display: block;
+      width: 100%;
+      padding: 17px;
+      background: #e9e1da;
+      color: #171717;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .botao:hover { background: #fff; }
+    .botao:disabled { opacity: .45; cursor: not-allowed; }
+
+    .aviso {
+      color: #aaa5a2;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    .produto {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid #39393c;
+    }
+
+    .produto small {
+      display: block;
+      color: #aaa5a2;
+      margin-top: 5px;
+    }
+
+    .produto strong {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 25px;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .resultado {
+      margin-top: 30px;
+      border: 1px solid #77716c;
+      border-radius: 12px;
+      padding: 28px;
+      background: #202023;
+    }
+
+    .resultado h2 { margin-bottom: 12px; }
+    .resultado p { color: #c7c2be; }
+
+    [hidden] { display: none !important; }
+
+    footer {
+      padding: 30px 6%;
+      border-top: 1px solid #333;
+      color: #aaa5a2;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      header { padding: 20px 6%; }
+      main { padding: 45px 6%; }
+      .checkout-grid { grid-template-columns: 1fr; }
+      .box { padding: 23px; }
+      .metodos { grid-template-columns: 1fr 1fr; }
+      .total { font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="logo" href="index.html">
+      ONYX<span>MUSIC</span>
+    </a>
+
+    <a class="voltar" href="produtos.html">
+      ← Voltar à loja
+    </a>
+  </header>
+
+  <main>
+    <p class="eyebrow">ONYX MUSIC · CHECKOUT</p>
+    <h1>Finalizar pedido</h1>
+    <p class="subtitulo">
+      Uma experiência de compra simples,
+      organizada e sem cadastro obrigatório.
+    </p>
+
+    <div class="checkout-grid">
+
+      <section class="box">
+        <h2>Seus dados</h2>
+
+        <form id="checkout-form">
+          <label for="nome">Nome completo</label>
+          <input
+            id="nome"
+            type="text"
+            autocomplete="name"
+            placeholder="Digite seu nome"
+            required
+          >
+
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            type="email"
+            autocomplete="email"
+            placeholder="seuemail@exemplo.com"
+            required
+          >
+
+          <h2>Forma de pagamento</h2>
+
+          <div class="metodos">
+            <label class="metodo">
+              <input
+                type="radio"
+                name="pagamento"
+                value="Pix"
+                checked
+              >
+              Pix
+            </label>
+
+            <label class="metodo">
+              <input
+                type="radio"
+                name="pagamento"
+                value="Cartão"
+              >
+              Cartão
+            </label>
+          </div>
+
+          <button class="botao" id="finalizar" type="submit">
+            Simular pedido
+          </button>
+
+          <p class="aviso">
+            Demonstração: nenhum pagamento será
+            cobrado e nenhum pedido será enviado à loja.
+            Não informe dados bancários ou de cartão.
+          </p>
+        </form>
+
+        <div
+          class="resultado"
+          id="resultado"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <h2>✓ Simulação concluída!</h2>
+          <p id="mensagem-resultado"></p>
+          <p>
+            Em uma loja real, esta etapa seria
+            conectada ao sistema de pagamento,
+            que confirmaria o pedido após a aprovação.
+          </p>
+          <a href="produtos.html">Voltar aos instrumentos</a>
+        </div>
+      </section>
+
+      <aside class="box">
+        <h2>Resumo do pedido</h2>
+
+        <div id="lista-pedido"></div>
+
+        <div class="total">
+          <span>Total</span>
+          <span id="total-pedido">R$ 0,00</span>
+        </div>
+
+        <p class="aviso">
+          Valores demonstrativos.
+          Frete e pagamento reais não configurados.
+        </p>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Onyx Music · Projeto demonstrativo
+  </footer>
+
+  <script>
+    // Produtos utilizados na demonstração.
+    const catalogo = [
+      { id: 1, nome: "Violão Acústico Classic", preco: 499.90 },
+      { id: 2, nome: "Guitarra Electric Pro", preco: 1299.90 },
+      { id: 3, nome: "Microfone Studio", preco: 349.90 },
+      { id: 4, nome: "Teclado Digital", preco: 1899.90 },
+      { id: 5, nome: "Fone de Estúdio", preco: 249.90 },
+      { id: 6, nome: "Cabo Musical Premium", preco: 59.90 }
+    ];
+
+    const moeda = valor =>
+      new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      }).format(valor);
+
+    let carrinho = [];
+
+    try {
+      const salvo = JSON.parse(
+        localStorage.getItem("onyx-cart") || "[]"
+      );
+      if (Array.isArray(salvo)) carrinho = salvo;
+    } catch (erro) {
+      carrinho = [];
+    }
+
+    const lista = document.getElementById("lista-pedido");
+    const totalElemento = document.getElementById("total-pedido");
+    const botao = document.getElementById("finalizar");
+
+    let total = 0;
+    let quantidade = 0;
+    let produtoDesconhecido = false;
+
+    carrinho.forEach(item => {
+      const produto = catalogo.find(
+        p => p.id === Number(item.id)
+      );
+      const qtd = Number(item.quantity);
+
+      if (!produto) {
+        produtoDesconhecido = true;
+        return;
+      }
+
+      if (!Number.isInteger(qtd) || qtd < 1 || qtd > 99) {
+        produtoDesconhecido = true;
+        return;
+      }
+
+      const subtotal = produto.preco * qtd;
+      total += subtotal;
+      quantidade += qtd;
+
+      const linha = document.createElement("div");
+      linha.className = "produto";
+
+      const detalhes = document.createElement("div");
+      const nome = document.createElement("span");
+      nome.textContent = produto.nome;
+
+      const quant = document.createElement("small");
+      quant.textContent = "Quantidade: " + qtd;
+
+      detalhes.append(nome, quant);
+
+      const valor = document.createElement("strong");
+      valor.textContent = moeda(subtotal);
+
+      linha.append(detalhes, valor);
+      lista.appendChild(linha);
+    });
+
+    totalElemento.textContent = moeda(total);
+
+    if (!quantidade || produtoDesconhecido) {
+      botao.disabled = true;
+
+      const aviso = document.createElement("p");
+      aviso.className = "aviso";
+      aviso.textContent = produtoDesconhecido
+        ? "Há produtos não reconhecidos no carrinho. " +
+          "Volte à loja para revisar o pedido."
+        : "Seu carrinho está vazio. Adicione um produto " +
+          "antes de finalizar.";
+
+      lista.appendChild(aviso);
+    }
+
+    document.getElementById("checkout-form")
+      .addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (!quantidade || produtoDesconhecido) return;
+
+        const nome = document.getElementById("nome").value.trim();
+        const pagamento = document.querySelector(
+          'input[name="pagamento"]:checked'
+        ).value;
+
+        document.getElementById("mensagem-resultado")
+          .textContent =
+          nome + ", sua simulação de pedido de " +
+          moeda(total) + " foi concluída com a opção " +
+          pagamento + ". Nenhuma cobrança foi realizada.";
+
+        document.getElementById("checkout-form").hidden = true;
+        document.getElementById("resultado").hidden = false;
+        document.getElementById("resultado").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      });
+  </script>
+
+</body>
+</html>
