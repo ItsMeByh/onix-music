@@ -69,7 +69,11 @@ try {
 }
 
 const grid = document.getElementById("product-grid");
+document.addEventListener("input", event => {
+  if (event.target.id !== "busca-produtos") return;
 
+  renderProducts();
+});
 function renderProducts() {
 
     if (!grid) return;
