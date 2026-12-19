@@ -315,9 +315,7 @@ if (painelCarrinho && !document.getElementById("demo-checkout")) {
   botao.style.marginTop = "24px";
 
   botao.addEventListener("click", () => {
-    alert(
-      "Esta é uma demonstração da Onyx Music. " +
-      "Nenhuma compra ou cobrança será realizada."
+    window.location.href = "checkout.html";
     );
   });
 
