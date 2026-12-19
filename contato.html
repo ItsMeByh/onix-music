@@ -1,1 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Contato | Onyx Music</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      ONYX<span>MUSIC</span>
+    </a>
+
+    <nav id="navigation">
+      <a href="index.html">Início</a>
+      <a href="produtos.html">Instrumentos</a>
+      <a href="sobre.html">Sobre nós</a>
+      <a href="contato.html" class="active"
+         aria-current="page">Contato</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="menu-button" type="button"
+              aria-label="Abrir menu"
+              aria-expanded="false">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main class="contato-onyx">
+
+    <section class="contato-onyx-hero">
+      <p class="contato-onyx-label">
+        ONYX MUSIC · ATENDIMENTO
+      </p>
+
+      <h1>Vamos conversar sobre música?</h1>
+
+      <p>
+        Precisa de ajuda para escolher um instrumento
+        ou tem alguma dúvida sobre seu pedido?
+        Estamos aqui para ajudar.
+      </p>
+    </section>
+
+    <section class="contato-onyx-grid">
+
+      <article class="contato-onyx-card">
+        <span class="contato-onyx-icon">💬</span>
+        <h2>WhatsApp</h2>
+        <p>
+          Tire dúvidas e converse diretamente com
+          nossa equipe.
+        </p>
+        <span class="contato-onyx-pendente">
+          Canal em configuração
+        </span>
+      </article>
+
+      <article class="contato-onyx-card">
+        <span class="contato-onyx-icon">◎</span>
+        <h2>Instagram</h2>
+        <p>
+          Acompanhe novidades, instrumentos
+          e conteúdos da Onyx Music.
+        </p>
+        <span class="contato-onyx-pendente">
+          Canal em configuração
+        </span>
+      </article>
+
+      <article class="contato-onyx-card">
+        <span class="contato-onyx-icon">📦</span>
+        <h2>Pedidos e compras</h2>
+        <p>
+          Informações sobre pedidos,
+          pagamentos e atendimento.
+        </p>
+        <span class="contato-onyx-pendente">
+          Atendimento em preparação
+        </span>
+      </article>
+
+    </section>
+
+    <section class="contato-onyx-aviso">
+      <h2>Uma experiência simples e segura.</h2>
+      <p>
+        Nosso objetivo é facilitar sua jornada,
+        desde a escolha do instrumento até
+        o atendimento sobre sua compra.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="contato-onyx-footer">
+    <p>© Onyx Music</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menu-button");
+    const navigation = document.getElementById("navigation");
+
+    menuButton.addEventListener("click", () => {
+      const aberto = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(aberto));
+    });
+  </script>
+
+</body>
+</html>
