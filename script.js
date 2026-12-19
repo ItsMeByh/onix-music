@@ -316,7 +316,7 @@ if (painelCarrinho && !document.getElementById("demo-checkout")) {
 
   botao.addEventListener("click", () => {
     window.location.href = "checkout.html";
-    );
+  });
 
   painelCarrinho.appendChild(botao);
 }
