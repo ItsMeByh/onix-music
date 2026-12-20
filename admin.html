@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos | Onyx Music</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #111318;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+    main { max-width: 1000px; margin: auto; }
+    h1 { margin-bottom: 8px; }
+    .subtitulo { color: #bcbcbc; }
+    .aviso {
+      color: #e8c39f;
+      margin: 24px 0;
+    }
+    .pedido {
+      background: #25282e;
+      border: 1px solid #50535a;
+      border-radius: 14px;
+      padding: 22px;
+      margin: 16px 0;
+    }
+    .pedido h2 { margin-top: 0; }
+    .pedido p { line-height: 1.6; }
+    .status { color: #e8c39f; }
+    a { color: #e8c39f; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="subtitulo">ONYX MUSIC · DEMONSTRAÇÃO</p>
+    <h1>Painel de pedidos</h1>
+    <p class="subtitulo">
+      Acompanhe os pedidos simulados neste navegador.
+    </p>
+    <p class="aviso">
+      Ambiente de testes. Nenhum pagamento real é processado.
+    </p>
+
+    <div id="pedidos"></div>
+
+    <p><a href="produtos.html">Voltar aos instrumentos</a></p>
+  </main>
+
+  <script>
+    const catalogoNomes = {
+  1: "Violão Acústico Classic",
+  2: "Guitarra Electric Pro",
+  3: "Microfone Studio",
+  4: "Teclado Digital",
+  5: "Fone de Estúdio",
+  6: "Cabo Musical Premium"
+};
+    const area = document.getElementById("pedidos");
+    let pedidos = [];
+
+    try {
+      const salvos = JSON.parse(
+        localStorage.getItem("onyx-pedidos") || "[]"
+      );
+      if (Array.isArray(salvos)) pedidos = salvos;
+    } catch (erro) {
+      pedidos = [];
+    }
+
+    const moeda = valor =>
+      Number(valor).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    if (pedidos.length === 0) {
+      area.textContent = "Nenhum pedido simulado registrado.";
+    } else {
+      pedidos.slice().reverse().forEach(pedido => {
+        const card = document.createElement("article");
+        card.className = "pedido";
+
+        const titulo = document.createElement("h2");
+        titulo.textContent = pedido.numero || "Pedido";
+        card.appendChild(titulo);
+
+        const detalhes = [
+          ["Cliente", pedido.nome],
+          ["Data", pedido.data],
+          ["Total", moeda(pedido.total)],
+          ["Pagamento escolhido", pedido.pagamento],
+          ["Status", pedido.status]
+        ];
+
+        detalhes.forEach(([rotulo, valor]) => {
+          const linha = document.createElement("p");
+          linha.textContent = rotulo + ": " + (valor || "—");
+          card.appendChild(linha);
+        });
+
+        const itens = document.createElement("p");
+        itens.textContent = "Itens: " +
+          (Array.isArray(pedido.produtos)
+            ? pedido.produtos.map(item =>
+              (catalogoNomes[item.id] || "Produto #" + item.id)
+               + " (quantidade: " + item.quantity + ")"
+              ).join(", ")
+            : "Não informado");
+        card.appendChild(itens);
+
+        area.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
