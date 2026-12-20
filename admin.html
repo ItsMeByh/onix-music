@@ -104,21 +104,12 @@
         const itens = document.createElement("p");
         itens.textContent = "Itens: " +
           (Array.isArray(pedido.produtos)
-           ? pedido.produtos.map(item =>
-  const itens = document.createElement("p");
-
-const produtosDoPedido = Array.isArray(pedido.produtos)
-  ? pedido.produtos.map(item => {
-      const nomeProduto =
-        catalogoNomes[item.id] || "Produto #" + item.id;
-
-      return nomeProduto +
-        " (quantidade: " + item.quantity + ")";
-    }).join(", ")
-  : "Não informado";
-
-itens.textContent = "Itens: " + produtosDoPedido;
-card.appendChild(itens);
+            ? pedido.produtos.map(item =>
+              (catalogoNomes[item.id] || "Produto #" + item.id)
+               + " (quantidade: " + item.quantity + ")"
+              ).join(", ")
+            : "Não informado");
+        card.appendChild(itens);
 
         area.appendChild(card);
       });
