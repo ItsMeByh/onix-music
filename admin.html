@@ -104,9 +104,10 @@
         const itens = document.createElement("p");
         itens.textContent = "Itens: " +
           (Array.isArray(pedido.produtos)
-            ? pedido.produtos.map(item =>
-              (catalogoNomes[item.id] || "Produto #" + item.id)
-                " (quantidade: " + item.quantity + ")"
+           ? pedido.produtos.map(item =>
+    (catalogoNomes[item.id] || "Produto #" + item.id) +
+    " (quantidade: " + item.quantity + ")"
+  ).join(", ")
               ).join(", ")
             : "Não informado");
         card.appendChild(itens);
