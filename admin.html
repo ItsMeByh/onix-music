@@ -97,7 +97,7 @@
         itens.textContent = "Itens: " +
           (Array.isArray(pedido.produtos)
             ? pedido.produtos.map(item =>
-                "Produto #" + item.id +
+              (catalogoNomes[item.id] || "Produto #" + item.id)
                 " (quantidade: " + item.quantity + ")"
               ).join(", ")
             : "Não informado");
